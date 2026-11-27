@@ -1,0 +1,669 @@
+/* ==========================================================================
+   DARK SOULS III — LORDRAN & LOTHRIC UI THEME
+   Estética: Santuario de Enlace de Fuego / Códice de Juramento / Hoguera
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+    /* Paleta Abisal y Piedra de Lothric */
+    --abismo: #060608;
+    --ceniza-oscura: #0d0d11;
+    --piedra-panel: #131216;
+    --piedra-elevada: #1a181f;
+    --hierro-forjado: #2b2723;
+
+    /* Metales y Reliquias */
+    --oro-lordran: #c8a96e;
+    --oro-brillante: #f0d79e;
+    --oro-apagado: #78633d;
+    --bronce-antiguo: #524229;
+
+    /* Fuego, Estus y Sangre */
+    --hoguera-nucleo: #ffae42;
+    --hoguera-llama: #ff5500;
+    --hoguera-brasa: rgba(255, 94, 20, 0.28);
+    --sangre-oscura: #5e1111;
+    --sangre-viva: #c92a2a;
+    --alma-espectral: #8ab4f8;
+
+    /* Tipografía */
+    --texto-pergamino: #e6dfd3;
+    --texto-ceniza: #9c9488;
+}
+
+/* ==========================================================================
+   1. RESET Y AMBIENTACIÓN DEL MUNDO (ECLIPSE / SEÑAL OSCURA + CENIZAS)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+::selection {
+    background-color: var(--hoguera-llama);
+    color: #000000;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    padding: 42px 18px 60px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--texto-pergamino);
+    background-color: var(--abismo);
+
+    /* Cielo de Eclipse de Lothric + bruma de ceniza + textura de piedra */
+    background-image:
+        radial-gradient(circle at 50% 18%, rgba(255, 115, 29, 0.14) 0%, rgba(138, 28, 28, 0.08) 26%, transparent 58%),
+        radial-gradient(ellipse at 50% 100%, rgba(255, 85, 0, 0.16) 0%, transparent 55%),
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.012) 0px,
+            rgba(255, 255, 255, 0.012) 2px,
+            transparent 2px,
+            transparent 8px
+        ),
+        linear-gradient(180deg, #050507 0%, #0c0b0f 48%, #120d0c 100%);
+    background-attachment: fixed;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    overflow-x: hidden;
+}
+
+/* Halo del Eclipse / Señal Oscura flotando detrás del formulario */
+body::before {
+    content: "";
+    position: fixed;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(0, 0, 0, 0.95) 54%,
+        rgba(255, 102, 0, 0.35) 60%,
+        rgba(255, 180, 68, 0.15) 64%,
+        transparent 72%
+    );
+    box-shadow: 0 0 90px rgba(255, 85, 0, 0.18);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulsoEclipse 7s ease-in-out infinite;
+}
+
+/* Partículas flotantes de ascua / ceniza */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 15% 85%, rgba(255, 160, 60, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 28% 65%, rgba(255, 110, 30, 0.5), transparent),
+        radial-gradient(2px 2px at 42% 90%, rgba(255, 190, 90, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 67% 78%, rgba(255, 120, 40, 0.55), transparent),
+        radial-gradient(2px 2px at 82% 88%, rgba(255, 175, 75, 0.65), transparent),
+        radial-gradient(1px 1px at 91% 55%, rgba(255, 140, 50, 0.45), transparent);
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 0;
+    animation: flotarCeniza 9s linear infinite;
+}
+
+/* ==========================================================================
+   2. CONTENEDORES PRINCIPALES (LÁPIDAS DE HIERRO Y FILIGRANA DE LORDRAN)
+   ========================================================================== */
+
+.contenedor,
+body > div {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 490px;
+    padding: 38px 34px 34px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(200, 169, 110, 0.08), transparent 65%),
+        linear-gradient(180deg, rgba(24, 22, 28, 0.96) 0%, rgba(13, 12, 16, 0.98) 100%);
+    border: 1px solid var(--oro-apagado);
+    box-shadow:
+        0 0 0 4px #09090b,
+        0 0 0 5px var(--bronce-antiguo),
+        inset 0 0 0 1px rgba(200, 169, 110, 0.16),
+        inset 0 0 45px rgba(0, 0, 0, 0.9),
+        0 24px 60px rgba(0, 0, 0, 0.92),
+        0 0 35px rgba(255, 85, 0, 0.08);
+    animation: aparicionNiebla 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Marco ornamental interior con esquinas biseladas */
+.contenedor::before,
+body > div::before {
+    content: "✦";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 14px;
+    background-color: var(--ceniza-oscura);
+    color: var(--oro-lordran);
+    font-size: 15px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--hoguera-llama);
+    border-left: 1px solid var(--oro-apagado);
+    border-right: 1px solid var(--oro-apagado);
+}
+
+/* Detalle inferior de reliquia */
+.contenedor::after,
+body > div::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 18px;
+    right: 18px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--oro-apagado), var(--oro-lordran), var(--oro-apagado), transparent);
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+/* El panel de registro masivo y tabla en inicio.html se expande majestuosamente */
+body > div:not(.contenedor) {
+    max-width: 1240px;
+    padding: 40px 36px;
+}
+
+/* ==========================================================================
+   3. TIPOGRAFÍA DE JEFE (BOSS ENCOUNTER HEADERS)
+   ========================================================================== */
+
+h1,
+h2 {
+    position: relative;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    text-align: center;
+    color: var(--oro-brillante);
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(200, 169, 110, 0.32);
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.14em;
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin-top: 8px;
+}
+
+/* Línea estilo barra de vida de Jefe debajo de cada título */
+h1::after,
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--oro-apagado) 20%,
+        var(--oro-brillante) 50%,
+        var(--oro-apagado) 80%,
+        transparent 100%
+    );
+    box-shadow: 0 0 10px rgba(255, 110, 30, 0.45);
+}
+
+/* Nombre del usuario logueado en inicio.html */
+#bienvenido {
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+    color: var(--hoguera-nucleo);
+    text-shadow: 0 0 14px rgba(255, 94, 20, 0.55);
+    letter-spacing: 0.12em;
+    margin-top: -10px;
+}
+
+#bienvenido::after {
+    display: none;
+}
+
+p {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--texto-ceniza);
+    letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   4. ENLACES (SEÑALES DE INVOCACIÓN DORADAS)
+   ========================================================================== */
+
+a {
+    position: relative;
+    display: inline-block;
+    margin-left: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro-lordran);
+    text-decoration: none;
+    border-bottom: 1px solid var(--oro-apagado);
+    padding-bottom: 1px;
+    transition: color 0.25s ease, text-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+a:hover {
+    color: var(--hoguera-nucleo);
+    border-bottom-color: var(--hoguera-nucleo);
+    text-shadow: 0 0 12px rgba(255, 120, 30, 0.85);
+}
+
+/* ==========================================================================
+   5. FORMULARIOS E INPUTS GRABADOS EN PIEDRA
+   ========================================================================== */
+
+#formLogin,
+#formRegistro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Cuadrícula de 15 campos en inicio.html */
+form.formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px 22px;
+    margin-bottom: 24px;
+}
+
+/* Ocultamos los <br> originales para que el grid quede simétrico */
+form.formulario br {
+    display: none;
+}
+
+form.formulario label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--oro-lordran);
+    text-shadow: 0 1px 2px #000;
+}
+
+form.formulario button[type="submit"] {
+    grid-column: 1 / -1;
+    max-width: 420px;
+    justify-self: center;
+    margin-top: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--texto-pergamino);
+    background: linear-gradient(180deg, #08080a 0%, #100f14 100%);
+    border: 1px solid #3a3228;
+    border-bottom: 1px solid var(--oro-apagado);
+    box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.92),
+        0 1px 0 rgba(255, 255, 255, 0.04);
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+input::placeholder {
+    font-style: italic;
+    color: #6b645c;
+    letter-spacing: 0.03em;
+}
+
+input:hover {
+    border-color: var(--oro-lordran);
+}
+
+input:focus {
+    border-color: var(--hoguera-nucleo);
+    background: linear-gradient(180deg, #0c0a09 0%, #17120e 100%);
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.95),
+        0 0 14px rgba(255, 102, 0, 0.32),
+        inset 0 0 8px rgba(255, 140, 40, 0.12);
+}
+
+/* Ajuste para el selector de fecha en modo oscuro */
+input[type="date"] {
+    color-scheme: dark;
+}
+
+/* ==========================================================================
+   6. MENSAJES DE VALIDACIÓN (MANCHA DE SANGRE / RESTAURACIÓN DE HUMANIDAD)
+   ========================================================================== */
+
+small {
+    display: block;
+    margin-top: -6px;
+    padding: 6px 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #ffb3b3;
+    background: linear-gradient(90deg, rgba(110, 14, 14, 0.85), rgba(45, 7, 7, 0.9));
+    border-left: 3px solid var(--sangre-viva);
+    border-top: 1px solid rgba(201, 42, 42, 0.4);
+    border-bottom: 1px solid rgba(201, 42, 42, 0.4);
+    text-shadow: 0 1px 2px #000;
+}
+
+small:empty {
+    display: none;
+}
+
+/* Banner estilo "HUMANITY RESTORED / HEIR OF FIRE DESTROYED" */
+.mensaje {
+    position: relative;
+    margin: 22px auto;
+    padding: 14px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--oro-brillante);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(200, 169, 110, 0.14) 25%,
+        rgba(255, 130, 40, 0.22) 50%,
+        rgba(200, 169, 110, 0.14) 75%,
+        transparent 100%
+    );
+    border-top: 1px solid var(--oro-lordran);
+    border-bottom: 1px solid var(--oro-lordran);
+    text-shadow:
+        0 0 12px rgba(255, 140, 40, 0.8),
+        0 2px 4px #000;
+}
+
+.mensaje:empty {
+    display: none;
+}
+
+/* ==========================================================================
+   7. BOTONES DE ACCIÓN (ENCENDER HOGUERA / REGRESAR A LA OSCURIDAD)
+   ========================================================================== */
+
+button {
+    position: relative;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 22px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--oro-brillante);
+    background: linear-gradient(180deg, #241d15 0%, #14100c 50%, #0d0a08 100%);
+    border: 1px solid var(--oro-lordran);
+    box-shadow:
+        inset 0 0 0 1px rgba(240, 215, 158, 0.15),
+        inset 0 -10px 20px rgba(255, 85, 0, 0.12),
+        0 6px 18px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+/* Destello de llama que cruza el botón al pasar el cursor */
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 174, 66, 0.28),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.55s ease;
+}
+
+button:hover {
+    color: #ffffff;
+    border-color: var(--hoguera-nucleo);
+    background: linear-gradient(180deg, #3b2412 0%, #211309 55%, #120a05 100%);
+    box-shadow:
+        0 0 22px rgba(255, 94, 20, 0.45),
+        inset 0 0 14px rgba(255, 174, 66, 0.28);
+    text-shadow: 0 0 10px rgba(255, 174, 66, 0.9);
+}
+
+button:hover::before {
+    left: 160%;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+/* Botón Cerrar Sesión estilo Marca Oscura / Maldición de Sangre */
+#cerrarSesion {
+    margin-top: 16px;
+    color: #f5c2c2;
+    border-color: #8f2424;
+    background: linear-gradient(180deg, #2b0d0d 0%, #170606 100%);
+    box-shadow:
+        inset 0 0 14px rgba(180, 25, 25, 0.25),
+        0 6px 18px rgba(0, 0, 0, 0.85);
+}
+
+#cerrarSesion:hover {
+    color: #ffffff;
+    border-color: #ef4444;
+    background: linear-gradient(180deg, #471212 0%, #240808 100%);
+    box-shadow:
+        0 0 22px rgba(220, 38, 38, 0.5),
+        inset 0 0 14px rgba(248, 113, 113, 0.25);
+    text-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
+}
+
+/* ==========================================================================
+   8. TABLA DE REGISTROS (CÓDICE DE JURAMENTO / REGISTRO DE NO MUERTOS)
+   ========================================================================== */
+
+div[style*="overflow-x"] {
+    margin-top: 16px;
+    background: #0a090c;
+    border: 1px solid var(--oro-apagado);
+    box-shadow:
+        inset 0 0 25px rgba(0, 0, 0, 0.95),
+        0 10px 30px rgba(0, 0, 0, 0.85);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    color: var(--texto-pergamino);
+}
+
+thead {
+    background: linear-gradient(180deg, #211b14 0%, #130f0b 100%);
+    border-bottom: 2px solid var(--oro-lordran);
+}
+
+thead th {
+    padding: 14px 14px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+    color: var(--oro-brillante);
+    border: 1px solid rgba(200, 169, 110, 0.18);
+    text-shadow: 0 1px 3px #000;
+}
+
+tbody td {
+    padding: 11px 14px;
+    white-space: nowrap;
+    border: 1px solid rgba(200, 169, 110, 0.1);
+    color: #dcd4c6;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: rgba(18, 17, 22, 0.9);
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgba(12, 11, 15, 0.95);
+}
+
+tbody tr:hover {
+    background: linear-gradient(90deg, rgba(255, 94, 20, 0.14), rgba(200, 169, 110, 0.12));
+}
+
+tbody tr:hover td {
+    color: var(--oro-brillante);
+    border-color: rgba(200, 169, 110, 0.35);
+}
+
+/* ==========================================================================
+   9. SCROLLBAR ESTILO RELIQUIA DE BRONCE
+   ========================================================================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #08080a;
+    border: 1px solid #241f18;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--oro-apagado), #3d311d);
+    border: 1px solid var(--oro-lordran);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--hoguera-nucleo), var(--hoguera-llama));
+}
+
+/* ==========================================================================
+   10. ANIMACIONES DE NIEBLA Y HOGUERA
+   ========================================================================== */
+
+@keyframes aparicionNiebla {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes pulsoEclipse {
+    0%, 100% {
+        opacity: 0.72;
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.04);
+    }
+}
+
+@keyframes flotarCeniza {
+    0% {
+        transform: translateY(0);
+        opacity: 0.55;
+    }
+    50% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: translateY(-28px);
+        opacity: 0.55;
+    }
+}
+
+/* ==========================================================================
+   11. RESPONSIVE PARA PANTALLAS PEQUEÑAS
+   ========================================================================== */
+
+@media (max-width: 600px) {
+    .contenedor,
+    body > div,
+    body > div:not(.contenedor) {
+        padding: 28px 18px;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        font-size: 0.98rem;
+    }
+
+    button {
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+    }
+}
